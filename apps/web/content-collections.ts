@@ -4,6 +4,12 @@ import {
   createMetaSchema,
   transformMDX,
 } from "@fumadocs/content-collections/configuration";
+import { z } from "zod";
+
+const contentDate = z
+  .union([z.string(), z.date()])
+  .pipe(z.coerce.date())
+  .transform((date) => date.toISOString());
 
 const projects = defineCollection({
   name: "projects",
@@ -22,20 +28,7 @@ const projects = defineCollection({
           }),
         )
         .optional(),
-      date: z
-        .string()
-        .or(z.date())
-        .transform((value, context) => {
-          try {
-            return new Date(value);
-          } catch {
-            context.addIssue({
-              code: z.ZodIssueCode.custom,
-              message: "Invalid date",
-            });
-            return z.NEVER;
-          }
-        }),
+      date: contentDate,
     };
   },
   transform: transformMDX,
@@ -58,20 +51,7 @@ const blog = defineCollection({
     return {
       ...docSchema,
       author: z.string(),
-      date: z
-        .string()
-        .or(z.date())
-        .transform((value, context) => {
-          try {
-            return new Date(value);
-          } catch {
-            context.addIssue({
-              code: z.ZodIssueCode.custom,
-              message: "Invalid date",
-            });
-            return z.NEVER;
-          }
-        }),
+      date: contentDate,
     };
   },
   transform: transformMDX,

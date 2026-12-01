@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<section id="contact" class="interaction-section" th:fragment="contact(returnTo)">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+        <div class="contact-info">
+            <a class="contact-email" th:href="${'mailto:' + profile.email}" th:text="${profile.email}">Email</a>
+            <ul class="contact-socials">
+                <li th:each="social : ${profile.socials}">
+                    <a th:href="${social.href}" th:text="${social.name}">Social profile</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="contact-form-wrap">
+            <div class="form-notice" role="status" th:if="${contactNotice != null}" th:text="${contactNotice}"></div>
+            <ul class="form-notice" role="alert" th:if="${contactErrors != null}">
+                <li th:each="error : ${contactErrors}" th:text="${error}"></li>
+            </ul>
+
+            <div th:if="${!visitorSignedIn && contactReady}">
+                <p>Sign in to send a message through the form.</p>
+                <a class="button button-secondary" th:href="@{/login(returnTo=${returnTo})}">Sign in</a>
+            </div>
+            <p th:if="${!contactReady}">Send an email to get in touch.</p>
+
+            <form class="interaction-form" method="post" th:if="${visitorSignedIn && contactReady}" th:action="@{/contact}">
+                <input type="hidden" name="returnTo" th:value="${returnTo}">
+                <div class="form-field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" autocomplete="name" required minlength="2" maxlength="30"
+                           th:value="${contactValues.name}">
+                </div>
+                <div class="form-field">
+                    <label for="contact-email">Reply email</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"
+                           th:value="${contactValues.email}">
+                </div>
+                <div class="form-field">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="message" rows="4" required minlength="4" maxlength="380"
+                              th:text="${contactValues.message}"></textarea>
+                </div>
+                <div class="cf-turnstile" th:if="${!turnstileSiteKey.isEmpty()}"
+                     th:attr="data-sitekey=${turnstileSiteKey}" data-action="contact" data-theme="auto"></div>
+                <script th:if="${!turnstileSiteKey.isEmpty()}"
+                        src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                <button class="button" type="submit">Send message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section id="comments" class="interaction-section" aria-labelledby="comments-heading" th:fragment="comments(slug)">
+    <div class="comment-toolbar">
+        <h2 id="comments-heading">Comments <small th:text="${discussion.count}">0</small></h2>
+        <div th:if="${discussion.threads.size() > 1}">
+            <a th:if="${discussion.order == 'newest'}"
+               th:href="@{/blog/{slug}(slug=${slug},commentOrder='oldest')} + '#comments'">Oldest first</a>
+            <a th:if="${discussion.order == 'oldest'}"
+               th:href="@{/blog/{slug}(slug=${slug},commentOrder='newest')} + '#comments'">Newest first</a>
+        </div>
+    </div>
+
+    <form class="interaction-form" method="post" th:if="${visitorSignedIn}"
+          th:action="@{/blog/{slug}/comments(slug=${slug})}">
+        <div class="form-field">
+            <label for="new-comment">Leave a comment</label>
+            <textarea id="new-comment" name="body" rows="4" maxlength="4000" required data-comment-input></textarea>
+        </div>
+        <button class="button" type="submit">Post comment</button>
+    </form>
+    <p th:unless="${visitorSignedIn}">
+        <a th:href="@{/login(returnTo=${'/blog/' + slug + '#comments'})}">Sign in</a> to join the discussion.
+    </p>
+    <p th:if="${discussion.threads.isEmpty()}">No comments yet.</p>
+
+    <ul class="comment-thread" th:if="${!discussion.threads.isEmpty()}">
+        <li th:each="thread : ${discussion.threads}">
+            <article th:replace="~{fragments/interactions :: commentItem(${thread.comment},${slug},true)}"></article>
+            <ul class="comment-replies" th:if="${!thread.replies.isEmpty()}">
+                <li th:each="reply : ${thread.replies}">
+                    <article th:replace="~{fragments/interactions :: commentItem(${reply},${slug},false)}"></article>
+                </li>
+            </ul>
+        </li>
+    </ul>
+
+    <template id="discussion-mentions" th:if="${visitorSignedIn}">
+        <span th:each="handle : ${discussion.mentions}" th:text="${'@' + handle}"></span>
+    </template>
+    <script th:if="${visitorSignedIn}" th:src="@{/js/discussion.js}" defer></script>
+</section>
+
+<article class="comment-item" th:id="${'comment-' + comment.id}" th:fragment="commentItem(comment,slug,canReply)">
+    <p th:if="${comment.deleted}">This comment was deleted.</p>
+    <th:block th:unless="${comment.deleted}">
+        <header class="comment-meta">
+            <strong th:text="${comment.author}">Name</strong>
+            <span th:text="${'@' + comment.handle}">@visitor</span>
+            <time th:datetime="${comment.isoDate}" th:text="${comment.displayDate}">Date</time>
+            <small th:if="${comment.edited}">Edited</small>
+        </header>
+        <div class="comment-body" th:utext="${comment.html}">Comment</div>
+
+        <div class="comment-actions">
+            <form method="post" th:if="${visitorSignedIn}"
+                  th:action="@{/blog/{slug}/comments/{id}/reaction(slug=${slug},id=${comment.id})}">
+                <button class="button button-secondary" type="submit" name="reaction" value="1"
+                        th:attr="aria-pressed=${comment.viewerReaction == 1}">
+                    Like <span th:text="${comment.likes}">0</span>
+                </button>
+                <button class="button button-secondary" type="submit" name="reaction" value="-1"
+                        th:attr="aria-pressed=${comment.viewerReaction == -1}">
+                    Dislike <span th:text="${comment.dislikes}">0</span>
+                </button>
+            </form>
+            <div th:unless="${visitorSignedIn}">
+                <span th:text="${comment.likes + ' likes'}">0 likes</span>
+                <span th:text="${comment.dislikes + ' dislikes'}">0 dislikes</span>
+            </div>
+            <form method="post" th:if="${comment.canDelete}"
+                  th:action="@{/blog/{slug}/comments/{id}/delete(slug=${slug},id=${comment.id})}">
+                <button class="button button-secondary" type="submit">Delete</button>
+            </form>
+        </div>
+
+        <details th:if="${visitorSignedIn && canReply}">
+            <summary>Reply</summary>
+            <form class="interaction-form" method="post" th:action="@{/blog/{slug}/comments(slug=${slug})}">
+                <input type="hidden" name="parentId" th:value="${comment.id}">
+                <div class="form-field">
+                    <label th:for="${'reply-' + comment.id}">Your reply</label>
+                    <textarea th:id="${'reply-' + comment.id}" name="body" rows="3" maxlength="4000" required
+                              data-comment-input></textarea>
+                </div>
+                <button class="button" type="submit">Post reply</button>
+            </form>
+        </details>
+
+        <details th:if="${comment.canEdit}">
+            <summary>Edit</summary>
+            <form class="interaction-form" method="post"
+                  th:action="@{/blog/{slug}/comments/{id}/edit(slug=${slug},id=${comment.id})}">
+                <div class="form-field">
+                    <label th:for="${'edit-' + comment.id}">Edit your comment</label>
+                    <textarea th:id="${'edit-' + comment.id}" th:text="${comment.body}" name="body" rows="3"
+                              maxlength="4000" required data-comment-input></textarea>
+                </div>
+                <button class="button" type="submit">Save edit</button>
+            </form>
+        </details>
+    </th:block>
+</article>
+</body>
+</html>

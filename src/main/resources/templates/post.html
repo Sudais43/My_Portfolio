@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="content-width article-page post-page">
+  <article>
+    <header class="article-header post-header">
+      <h1 th:text="${entry.title}"></h1>
+      <p class="article-description" th:text="${entry.description}"></p>
+      <a class="button button-secondary" th:href="@{/blog}">← All posts</a>
+    </header>
+    <img class="article-cover" th:src="@{${entry.coverUrl}}" alt="" width="1280" height="720" fetchpriority="high">
+    <div class="article-grid">
+      <div class="prose" th:utext="${entry.html}"></div>
+      <aside class="article-sidebar">
+        <dl>
+          <dt>Written by</dt>
+          <dd th:text="${entry.author}"></dd>
+          <dt>Published</dt>
+          <dd><time th:datetime="${entry.date}" th:text="${#temporals.format(entry.date, 'MMM d, yyyy')}"></time></dd>
+        </dl>
+        <nav th:replace="~{fragments/content :: toc(${entry})}"></nav>
+      </aside>
+    </div>
+  </article>
+  <section th:replace="~{fragments/interactions :: comments(${entry.slug})}"></section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

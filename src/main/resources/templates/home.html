@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main">
+  <section class="home-hero" aria-labelledby="hero-heading">
+    <div class="hero-headline">
+      <h1 id="hero-heading">A developer<br>
+        <span class="hero-line">who <span class="hero-heart"><span aria-hidden="true">❤️</span><span class="sr-only">loves</span></span> to code</span>
+      </h1>
+    </div>
+    <div class="hero-photo">
+      <img th:src="@{${profile.heroImage}}" th:alt="${profile.name}" fetchpriority="high" data-parallax>
+    </div>
+  </section>
+
+  <section id="about" class="content-width page-section about-summary" aria-labelledby="about-heading">
+    <div data-reveal>
+      <h2 id="about-heading" class="section-heading">About Me</h2>
+      <p th:text="${profile.aboutSummary}">About Muhammad Sudais</p>
+      <div class="button-row">
+        <a class="button button-secondary" th:href="@{/resume.pdf}" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a>
+        <a class="button" th:href="@{/about}">Learn more</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="content-width page-section" aria-labelledby="skills-heading">
+    <div class="section-intro" data-reveal>
+      <h2 id="skills-heading" class="section-heading">My Skills</h2>
+    </div>
+    <div class="skills-grid" data-reveal>
+      <th:block th:each="skill : ${profile.skills}">
+        <article th:replace="~{fragments/content :: skill(${skill})}"></article>
+      </th:block>
+    </div>
+  </section>
+
+  <section id="projects" class="content-width page-section" aria-labelledby="projects-heading">
+    <div class="section-intro" data-reveal>
+      <h2 id="projects-heading" class="section-heading">My Projects</h2>
+      <a class="button button-secondary" th:href="@{/projects}">View all projects <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="carousel" data-carousel data-reveal>
+      <div class="carousel-controls" data-carousel-controls hidden>
+        <button class="button button-secondary" type="button" data-carousel-back aria-label="Previous project">←</button>
+        <button class="button button-secondary" type="button" data-carousel-next aria-label="Next project">→</button>
+      </div>
+      <div class="carousel-track project-track" tabindex="0" role="region" aria-label="Featured projects" data-carousel-track>
+        <th:block th:each="project : ${projects}">
+          <article th:replace="~{fragments/content :: card(${project}, false)}"></article>
+        </th:block>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="content-width page-section" aria-labelledby="experience-heading">
+    <div class="section-intro" data-reveal>
+      <h2 id="experience-heading" class="section-heading">My Experience</h2>
+    </div>
+    <div class="experience-grid" data-reveal>
+      <th:block th:each="experience : ${profile.experiences}">
+        <article th:replace="~{fragments/content :: experience(${experience})}"></article>
+      </th:block>
+    </div>
+  </section>
+
+  <div class="content-width page-section contact-wrap">
+    <section th:replace="~{fragments/interactions :: contact('/#contact')}"></section>
+  </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

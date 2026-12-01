@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main th:replace="~{fragments/listing :: listing('My Projects', ${projects}, '/projects', false)}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

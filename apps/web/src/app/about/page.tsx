@@ -139,21 +139,19 @@ export default function About() {
             >
               <div className="flex h-full w-full flex-wrap items-center justify-start gap-4">
                 {technologies.map((technology, index) => (
-                  <>
+                  <React.Fragment key={technology.name}>
                     <TechnologyCard
-                      key={`technology_${index}`}
                       name={technology.name}
                       containerRef={testimonialsRef}
                     />
 
                     {index < technologies.length - 1 && (
                       <TechnologyCard
-                        key={`technology_sep_${index}`}
                         name={","}
                         containerRef={testimonialsRef}
                       />
                     )}
-                  </>
+                  </React.Fragment>
                 ))}
               </div>
             </div>

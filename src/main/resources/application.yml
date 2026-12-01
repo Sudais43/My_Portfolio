@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: sudais-portfolio
+  config:
+    import: classpath:portfolio.yml
+  http:
+    client:
+      connect-timeout: 4s
+      read-timeout: 8s
+  datasource:
+    url: ${PORTFOLIO_DB_URL:jdbc:h2:file:./.portfolio-data/portfolio;MODE=PostgreSQL}
+    username: ${PORTFOLIO_DB_USER:sa}
+    password: ${PORTFOLIO_DB_PASSWORD:}
+  flyway:
+    table: portfolio_schema_history
+    baseline-on-migrate: true
+    baseline-version: "0"
+server:
+  error:
+    include-message: never
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+portfolio:
+  base-url: ${PORTFOLIO_BASE_URL:http://localhost:8080}
+  auth:
+    google-id: ${GOOGLE_CLIENT_ID:}
+    google-secret: ${GOOGLE_CLIENT_SECRET:}
+    github-id: ${GITHUB_CLIENT_ID:}
+    github-secret: ${GITHUB_CLIENT_SECRET:}
+    local-password: ${PORTFOLIO_LOCAL_PASSWORD:}
+---
+spring:
+  config:
+    activate:
+      on-profile: "local & !prod"
+  thymeleaf:
+    cache: false
+server:
+  address: ${PORTFOLIO_BIND_ADDRESS:127.0.0.1}
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: ${PORTFOLIO_DB_URL}
+    username: ${PORTFOLIO_DB_USER}
+    password: ${PORTFOLIO_DB_PASSWORD}
+server:
+  forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+portfolio:
+  base-url: ${PORTFOLIO_BASE_URL}

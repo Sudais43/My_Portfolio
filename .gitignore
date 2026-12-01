@@ -55,3 +55,7 @@ next-env.d.ts
 
 # Error
 core
+
+# Spring Boot and local database
+/target/
+/.portfolio-data/

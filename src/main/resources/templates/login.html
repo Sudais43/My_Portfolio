@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="center-page content-width">
+  <section class="login-panel" aria-labelledby="login-heading">
+    <h1 id="login-heading">Sign in</h1>
+    <p class="muted">Sign in to post a comment or send a message.</p>
+    <p class="form-notice" role="alert" th:if="${param.error != null || loginError == true}">Sign-in failed. Please try again.</p>
+    <div class="login-providers" th:if="${oauthProviders != null && !oauthProviders.isEmpty()}">
+      <a class="button button-secondary" th:each="provider : ${oauthProviders}" th:href="@{/login/{provider}(provider=${provider.id},returnTo=${returnTo})}" th:text="|Continue with ${provider.name}|"></a>
+    </div>
+    <form class="interaction-form login-form" th:if="${localLogin == true}" th:action="@{/login}" method="post">
+      <input th:if="${returnTo != null}" type="hidden" name="returnTo" th:value="${returnTo}">
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+    <p class="form-notice" th:if="${localLogin != true && (oauthProviders == null || oauthProviders.isEmpty())}">Sign-in is currently unavailable.</p>
+    <a class="login-back" th:href="${returnTo ?: '/'}">Cancel</a>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

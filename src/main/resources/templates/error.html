@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="center-page content-width">
+  <section class="error-panel">
+    <h1 class="section-heading" th:text="${status == 404 ? 'Page not found' : (status == 403 ? 'Access denied' : 'Something went wrong')}">Page not found</h1>
+    <a class="button" th:href="@{/}">Go home</a>
+  </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

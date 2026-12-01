@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${pageTitle == null || pageTitle == siteTitle ? (siteTitle ?: 'Muhammad Sudais') : pageTitle + ' | ' + siteTitle}">Muhammad Sudais</title>
+  <meta name="description" th:content="${pageDescription ?: siteDescription}">
+  <link th:if="${canonicalUrl != null}" rel="canonical" th:href="${canonicalUrl}">
+  <meta property="og:title" th:content="${pageTitle ?: siteTitle}">
+  <meta property="og:description" th:content="${pageDescription ?: siteDescription}">
+  <meta property="og:type" th:content="${entry == null ? 'website' : 'article'}">
+  <meta th:if="${canonicalUrl != null}" property="og:url" th:content="${canonicalUrl}">
+  <meta th:if="${ogImage != null}" property="og:image" th:content="${ogImage}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" th:content="${pageTitle ?: siteTitle}">
+  <meta name="twitter:description" th:content="${pageDescription ?: siteDescription}">
+  <meta th:if="${ogImage != null}" name="twitter:image" th:content="${ogImage}">
+  <script th:if="${structuredData != null}" type="application/ld+json" th:utext="${structuredData}"></script>
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon/favicon.svg}">
+  <link rel="apple-touch-icon" th:href="@{/favicon/apple-touch-icon.png}">
+  <link rel="stylesheet" th:href="@{/css/portfolio.css}">
+  <script th:src="@{/js/theme.js}"></script>
+  <script th:src="@{/js/portfolio.js}" defer></script>
+</head>
+<body>
+<header class="site-header" th:fragment="header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-bar">
+    <a class="brand" th:href="@{/}" th:text="${siteTitle ?: 'Muhammad Sudais'}">Muhammad Sudais</a>
+    <details class="site-menu" id="site-menu">
+      <summary class="menu-toggle">
+        <span class="menu-open">Menu</span><span class="menu-close">Close</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="menu-panel">
+        <div class="menu-content">
+          <nav class="menu-links" aria-label="Main navigation">
+            <a th:href="@{/}" th:attr="aria-current=${currentPath == '/' ? 'page' : null}" data-nav-image="/images/nav/home.jpg">Home</a>
+            <a th:href="@{/about}" th:attr="aria-current=${currentPath == '/about' ? 'page' : null}" data-nav-image="/images/nav/about.jpg">About</a>
+            <a th:href="@{/projects}" th:attr="aria-current=${currentPath == '/projects' ? 'page' : null}" data-nav-image="/images/nav/projects.jpg">Projects</a>
+            <a th:href="@{/blog}" th:attr="aria-current=${currentPath == '/blog' ? 'page' : null}" data-nav-image="/images/nav/blog.jpg">Blog</a>
+            <a th:href="@{/#contact}" data-nav-image="/images/nav/contact.jpg">Contact</a>
+          </nav>
+          <figure class="menu-photo">
+            <img th:src="@{/images/nav/home.jpg}" width="560" height="315" alt="" data-menu-photo>
+          </figure>
+          <div class="menu-actions">
+            <button type="button" class="button button-secondary" data-theme-toggle hidden>Theme</button>
+            <form th:if="${visitorSignedIn == true}" th:action="@{/logout}" method="post">
+              <button class="button button-secondary" type="submit">Sign out</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+
+<footer class="site-footer" th:fragment="footer">
+  <div class="content-width">
+    <div class="footer-nav">
+      <nav aria-label="Footer navigation">
+        <h2>About</h2>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/about}">About</a>
+        <a th:href="@{/projects}">Projects</a>
+        <a th:href="@{/blog}">Blog</a>
+      </nav>
+      <nav aria-label="Social links" th:if="${profile != null}">
+        <h2>Socials</h2>
+        <a th:each="social : ${profile.socials}" th:href="${social.href}" th:text="${social.name}" target="_blank" rel="noopener noreferrer"></a>
+      </nav>
+      <nav aria-label="Contact and résumé">
+        <h2>More</h2>
+        <a th:href="@{/#contact}">Contact</a>
+        <a th:href="@{/resume.pdf}" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
+    </div>
+    <div class="footer-end">
+      <span class="footer-wordmark" aria-hidden="true">Portfolio</span>
+      <p>© <span th:text="${currentYear != null && currentYear > 2024 ? '2024–' + currentYear : '2024'}">2024</span>
+        <span th:text="${siteTitle ?: 'Muhammad Sudais'}">Muhammad Sudais</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

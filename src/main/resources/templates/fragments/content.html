@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<article class="content-card" th:fragment="card(item, showDate)">
+  <a class="content-link" th:href="@{${item.url}}">
+    <div class="content-cover">
+      <img th:src="@{${item.cardCoverUrl}}" alt="" loading="lazy" decoding="async" width="640" height="400">
+    </div>
+    <div class="content-card-copy">
+      <div class="content-card-title">
+        <h2 th:text="${item.title}">Project title</h2>
+        <span aria-hidden="true">↗</span>
+      </div>
+      <p th:text="${item.description}">About this project</p>
+      <time th:if="${showDate}" th:datetime="${item.date}" th:text="${#temporals.format(item.date, 'MMM d, yyyy')}"></time>
+      <ul th:if="${!item.tags.isEmpty()}" class="tags" aria-label="Technologies">
+        <li th:each="tag : ${item.tags}" th:text="${tag}"></li>
+      </ul>
+    </div>
+  </a>
+</article>
+
+<article class="skill-card" th:fragment="skill(skill)">
+  <img th:src="@{${skill.thumbnail}}" alt="" width="640" height="400" loading="lazy" decoding="async">
+  <div class="card-copy">
+    <h3 th:text="${skill.name}"></h3>
+    <p th:text="${skill.description}"></p>
+  </div>
+</article>
+
+<article class="experience-card" th:fragment="experience(experience)">
+  <div class="experience-header">
+    <h3 th:text="${experience.company}"></h3>
+    <p class="experience-duration" th:text="${experience.duration}"></p>
+  </div>
+  <h4 th:text="${experience.name}"></h4>
+  <p class="experience-location" th:text="${experience.location}"></p>
+  <ul class="experience-highlights">
+    <li th:each="highlight : ${experience.highlights}" th:text="${highlight}"></li>
+  </ul>
+</article>
+
+<nav class="article-toc" aria-label="On this page" th:fragment="toc(item)" th:if="${!item.toc.isEmpty()}">
+  <p>On this page</p>
+  <ul>
+    <li th:each="heading : ${item.toc}" th:classappend="${'toc-level-' + heading.level}">
+      <a th:href="|#${heading.id}|" th:text="${heading.text}"></a>
+    </li>
+  </ul>
+</nav>
+</body>
+</html>

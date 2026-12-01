@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main id="main" class="content-width article-page project-page">
+  <article>
+    <header class="article-header">
+      <h1 th:text="${entry.title}"></h1>
+      <p class="article-description" th:text="${entry.description}"></p>
+      <p class="article-date">
+        <time th:datetime="${entry.date}" th:text="${#temporals.format(entry.date, 'MMM d, yyyy')}"></time>
+      </p>
+      <div class="button-row">
+        <a class="button button-secondary" th:href="@{/projects}">← All projects</a>
+        <a class="button" th:if="${entry.github != null && !entry.github.isBlank()}" th:href="${entry.github}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        <a class="button" th:if="${entry.website != null && !entry.website.isBlank()}" th:href="${entry.website}" target="_blank" rel="noopener noreferrer">Website <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="tags" th:if="${!entry.tags.isEmpty()}" aria-label="Technologies">
+        <li th:each="tag : ${entry.tags}" th:text="${tag}"></li>
+      </ul>
+    </header>
+    <img class="article-cover" th:src="@{${entry.coverUrl}}" alt="" width="1280" height="720" fetchpriority="high">
+    <div class="article-grid project-article-grid">
+      <div class="prose" th:utext="${entry.html}"></div>
+      <aside>
+        <nav th:replace="~{fragments/content :: toc(${entry})}"></nav>
+      </aside>
+    </div>
+  </article>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

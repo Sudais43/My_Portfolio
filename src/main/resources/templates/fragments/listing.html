@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<main id="main" class="content-width listing" th:fragment="listing(heading, items, path, showDate)">
+  <section class="listing-hero" aria-labelledby="listing-title">
+    <h1 class="display-heading" id="listing-title" th:text="${heading}"></h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </section>
+  <form class="content-search" th:action="@{${path}}" method="get" role="search">
+    <label class="sr-only" for="content-search" th:text="${showDate ? 'Search blog posts' : 'Search projects'}"></label>
+    <input id="content-search" type="search" name="q" th:value="${query}" th:placeholder="${showDate ? 'Search blog posts' : 'Search projects'}">
+    <button class="button button-secondary" type="submit">Search</button>
+    <a th:if="${query != null && !query.isBlank()}" th:href="@{${path}}">Clear search</a>
+  </form>
+  <p class="empty-state" th:if="${items.isEmpty()}">No results found.</p>
+  <section class="content-grid" th:if="${!items.isEmpty()}" aria-labelledby="listing-title">
+    <th:block th:each="item : ${items}">
+      <article th:replace="~{fragments/content :: card(${item}, ${showDate})}"></article>
+    </th:block>
+  </section>
+</main>
+</body>
+</html>
