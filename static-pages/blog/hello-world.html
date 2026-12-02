@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Flutter to Spring Boot | Muhammad Sudais</title>
+  <meta name="description" content="What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how I kept the public site simple.">
+  <link rel="canonical" href="https://portfolio.example.invalid/blog/hello-world">
+  <meta property="og:title" content="From Flutter to Spring Boot">
+  <meta property="og:description" content="What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how I kept the public site simple.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio.example.invalid/blog/hello-world">
+  <meta property="og:image" content="https://portfolio.example.invalid/images/blog/hello-world/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From Flutter to Spring Boot">
+  <meta name="twitter:description" content="What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how I kept the public site simple.">
+  <meta name="twitter:image" content="https://portfolio.example.invalid/images/blog/hello-world/cover.jpg">
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/portfolio.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/portfolio.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-bar">
+    <a class="brand" href="/">Muhammad Sudais</a>
+    <details class="site-menu" id="site-menu">
+      <summary class="menu-toggle">
+        <span class="menu-open">Menu</span><span class="menu-close">Close</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="menu-panel">
+        <div class="menu-content">
+          <nav class="menu-links" aria-label="Main navigation">
+            <a href="/" data-nav-image="/images/nav/home.jpg">Home</a>
+            <a href="/about" data-nav-image="/images/nav/about.jpg">About</a>
+            <a href="/projects" data-nav-image="/images/nav/projects.jpg">Projects</a>
+            <a href="/blog" data-nav-image="/images/nav/blog.jpg">Blog</a>
+            <a href="/#contact" data-nav-image="/images/nav/contact.jpg">Contact</a>
+          </nav>
+          <figure class="menu-photo">
+            <img src="/images/nav/home.jpg" width="560" height="315" alt="" data-menu-photo>
+          </figure>
+          <div class="menu-actions">
+            <button type="button" class="button button-secondary" data-theme-toggle hidden>Theme</button>
+            
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="content-width article-page post-page">
+  <article>
+    <header class="article-header post-header">
+      <h1>From Flutter to Spring Boot</h1>
+      <p class="article-description">What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how I kept the public site simple.</p>
+      <a class="button button-secondary" href="/blog">← All posts</a>
+    </header>
+    <img class="article-cover" src="/images/blog/hello-world/cover.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    <div class="article-grid">
+      <div class="prose"><p>I rebuilt this portfolio as I moved from Flutter development toward Java backend engineering. The original site used Next.js. I moved the public pages, project write-ups, blog, and contact form into one Spring Boot application. I kept the existing links so someone opening a saved project or blog post still lands in the right place.</p>
+<h2 id="what-carried-over-from-flutter">What carried over from Flutter</h2>
+<p>In Flutter, I separate the widgets that render data from the logic that loads or updates it. An appointment list can render loading, success, and error states from its state-management layer. I applied that separation to the portfolio. Spring MVC controllers receive requests, services load content or handle business rules, and Thymeleaf templates render the result. I can change the layout of a blog card in its template while the content service keeps reading posts the same way.</p>
+<h2 id="how-a-public-page-is-rendered">How a public page is rendered</h2>
+<p>Project write-ups and blog posts live in Markdown alongside their titles, dates, and descriptions. The Java content service reads those files and prepares the article HTML and its table of contents. The controller looks up an article by its slug and hands it to the Thymeleaf view.</p>
+<p>The lookup starts with the article slug.</p>
+<pre><code class="language-java">@GetMapping(&quot;/blog/{slug}&quot;)
+String post(@PathVariable String slug, Model model) {
+    ContentEntry entry = content.post(slug)
+            .orElseThrow(() -&gt; new ResponseStatusException(HttpStatus.NOT_FOUND));
+    model.addAttribute(&quot;entry&quot;, entry);
+    return &quot;post&quot;;
+}
+</code></pre>
+<p>An unknown slug returns a 404 before the template renders.</p>
+<h2 id="where-sign-in-belongs">Where sign-in belongs</h2>
+<p>A recruiter can open the portfolio, browse projects, read a post, and download the résumé from the first visit. The direct email link is public. When the optional contact form is enabled, Spring Security requires Google or GitHub sign-in before a visitor can submit it.</p>
+<p>The site loads portfolio content from files and runs without a database. When configured, the contact form verifies a Cloudflare Turnstile challenge on the server and uses Resend to deliver the message.</p>
+<p>Rebuilding the portfolio gave me practice tracing what happens after someone clicks. I could follow the route through the permission check, the service, and the response, then see how each decision affected the experience in the browser.</p>
+</div>
+      <aside class="article-sidebar">
+        <dl>
+          <dt>Written by</dt>
+          <dd>Muhammad Sudais</dd>
+          <dt>Published</dt>
+          <dd><time datetime="2026-12-02">Dec 2, 2026</time></dd>
+        </dl>
+        <nav class="article-toc" aria-label="On this page">
+  <p>On this page</p>
+  <ul>
+    <li class="toc-level-2">
+      <a href="#what-carried-over-from-flutter">What carried over from Flutter</a>
+    </li>
+    <li class="toc-level-2">
+      <a href="#how-a-public-page-is-rendered">How a public page is rendered</a>
+    </li>
+    <li class="toc-level-2">
+      <a href="#where-sign-in-belongs">Where sign-in belongs</a>
+    </li>
+  </ul>
+</nav>
+      </aside>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="content-width">
+    <div class="footer-nav">
+      <nav aria-label="Footer navigation">
+        <h2>About</h2>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/blog">Blog</a>
+      </nav>
+      <nav aria-label="Social links">
+        <h2>Socials</h2>
+        <a href="https://github.com/Sudais43" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/msudais143" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <nav aria-label="Contact and résumé">
+        <h2>More</h2>
+        <a href="/#contact">Contact</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
+    </div>
+    <div class="footer-end">
+      <span class="footer-wordmark" aria-hidden="true">Portfolio</span>
+      <p>© <span>2024–2026</span>
+        <span>Muhammad Sudais</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

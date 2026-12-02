@@ -6,7 +6,7 @@
     <h1 class="display-heading" id="listing-title" th:text="${heading}"></h1>
     <div class="hero-rule" aria-hidden="true"></div>
   </section>
-  <form class="content-search" th:action="@{${path}}" method="get" role="search">
+  <form class="content-search" th:unless="${showcase}" th:action="@{${path}}" method="get" role="search">
     <label class="sr-only" for="content-search" th:text="${showDate ? 'Search blog posts' : 'Search projects'}"></label>
     <input id="content-search" type="search" name="q" th:value="${query}" th:placeholder="${showDate ? 'Search blog posts' : 'Search projects'}">
     <button class="button button-secondary" type="submit">Search</button>

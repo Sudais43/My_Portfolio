@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://portfolio.example.invalid/</loc></url>
+  <url><loc>https://portfolio.example.invalid/about</loc></url>
+  <url><loc>https://portfolio.example.invalid/projects</loc></url>
+  <url><loc>https://portfolio.example.invalid/blog</loc></url>
+  <url><loc>https://portfolio.example.invalid/projects/coding_tutorials</loc></url>
+  <url><loc>https://portfolio.example.invalid/projects/recipe_app</loc></url>
+  <url><loc>https://portfolio.example.invalid/projects/eco_marketplace</loc></url>
+  <url><loc>https://portfolio.example.invalid/projects/fitness_tracker</loc></url>
+  <url><loc>https://portfolio.example.invalid/blog/hello-world</loc></url>
+</urlset>

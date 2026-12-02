@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Management System | Muhammad Sudais</title>
+  <meta name="description" content="A responsive Flutter dashboard for registering schools, managing student and teacher records, organizing classes, and exporting school data through a REST API.">
+  <link rel="canonical" href="https://portfolio.example.invalid/projects/coding_tutorials">
+  <meta property="og:title" content="School Management System">
+  <meta property="og:description" content="A responsive Flutter dashboard for registering schools, managing student and teacher records, organizing classes, and exporting school data through a REST API.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio.example.invalid/projects/coding_tutorials">
+  <meta property="og:image" content="https://portfolio.example.invalid/images/projects/coding_tutorials/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="School Management System">
+  <meta name="twitter:description" content="A responsive Flutter dashboard for registering schools, managing student and teacher records, organizing classes, and exporting school data through a REST API.">
+  <meta name="twitter:image" content="https://portfolio.example.invalid/images/projects/coding_tutorials/cover.jpg">
+  
+  <link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/portfolio.css">
+  <script src="/js/theme.js"></script>
+  <script src="/js/portfolio.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-bar">
+    <a class="brand" href="/">Muhammad Sudais</a>
+    <details class="site-menu" id="site-menu">
+      <summary class="menu-toggle">
+        <span class="menu-open">Menu</span><span class="menu-close">Close</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="menu-panel">
+        <div class="menu-content">
+          <nav class="menu-links" aria-label="Main navigation">
+            <a href="/" data-nav-image="/images/nav/home.jpg">Home</a>
+            <a href="/about" data-nav-image="/images/nav/about.jpg">About</a>
+            <a href="/projects" data-nav-image="/images/nav/projects.jpg">Projects</a>
+            <a href="/blog" data-nav-image="/images/nav/blog.jpg">Blog</a>
+            <a href="/#contact" data-nav-image="/images/nav/contact.jpg">Contact</a>
+          </nav>
+          <figure class="menu-photo">
+            <img src="/images/nav/home.jpg" width="560" height="315" alt="" data-menu-photo>
+          </figure>
+          <div class="menu-actions">
+            <button type="button" class="button button-secondary" data-theme-toggle hidden>Theme</button>
+            
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main" class="content-width article-page project-page">
+  <article>
+    <header class="article-header">
+      <h1>School Management System</h1>
+      <p class="article-description">A responsive Flutter dashboard for registering schools, managing student and teacher records, organizing classes, and exporting school data through a REST API.</p>
+      <p class="article-date">
+        <time datetime="2026-11-15">Nov 15, 2026</time>
+      </p>
+      <div class="button-row">
+        <a class="button button-secondary" href="/projects">← All projects</a>
+        
+        
+      </div>
+      <ul class="tags" aria-label="Technologies">
+        <li>Flutter</li>
+        <li>Dart</li>
+        <li>BLoC / Cubit</li>
+        <li>Dio</li>
+        <li>REST API</li>
+        <li>Hive CE</li>
+        <li>GetIt</li>
+      </ul>
+    </header>
+    <img class="article-cover" src="/images/projects/coding_tutorials/cover.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    <div class="article-grid project-article-grid">
+      <div class="prose"><p>I developed the Flutter client for a school administration system that brings onboarding, staff records, student records, and class setup into one dashboard. Administrators can access the teacher and class modules, and both administrators and teachers can open the student module. A persistent sidebar on wider layouts becomes a navigation drawer on smaller screens.</p>
+<h2 id="features">Features</h2>
+<ul>
+<li><strong>School onboarding and sign-in.</strong> A three-step registration flow collects school and administrator details. The app checks the saved session at startup and supports signing out from the dashboard.</li>
+<li><strong>Student records.</strong> Authorized users can view, add, edit, and delete student records. The forms validate inputs and support profile photo uploads.</li>
+<li><strong>Teacher records.</strong> Administrators can view the teacher list and add staff records with subject details and a profile photo.</li>
+<li><strong>Class setup.</strong> Administrators can view classes and create new records with a name, grade, and section.</li>
+<li><strong>CSV export.</strong> The student, teacher, and class modules request CSV data from the API and use File Picker to save it.</li>
+<li><strong>Profile and appearance.</strong> The settings screen displays profile information and remembers the selected light or dark theme.</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<p>The client is organized by feature. Authentication, students, teachers, and classes each have their own screens, state, services, and models. Shared infrastructure handles networking, storage, theming, and reusable interface components.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter presentation</td>
+<td>Renders the dashboard, tables, dialogs, and forms. It reacts to loading, empty, and error states.</td>
+</tr>
+<tr>
+<td>BLoC and Cubit</td>
+<td>Coordinates user actions and API calls. Cubits map responses into typed Dart models and update the displayed records.</td>
+</tr>
+<tr>
+<td>Application services and Dio</td>
+<td>Feature services call the REST API through a shared Dio client. An interceptor adds the bearer token to requests and clears the saved token after an HTTP 401 response.</td>
+</tr>
+<tr>
+<td>GetIt and Hive CE</td>
+<td>GetIt wires the authentication and theme dependencies. Hive CE stores the session token, onboarding flag, and theme preference locally.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="application-flow">Application flow</h2>
+<ol>
+<li><strong>Open the app.</strong> The app initializes local storage and checks for a saved session. A fresh installation opens school registration. A returning user can sign in or resume a valid session.</li>
+<li><strong>Open the dashboard.</strong> The app loads the signed-in user's profile and uses their role to show the available modules and quick actions.</li>
+<li><strong>Load a module.</strong> The feature Cubit requests data through its service. The API response is mapped into Dart models and displayed in a table, with feedback while the request is pending or if it fails.</li>
+<li><strong>Save a record or export it.</strong> The form validates input before the Cubit submits it. Successful student edits update the matching row in the current list. CSV exports download the file from the API and open a save dialog.</li>
+</ol>
+<h2 id="in-development">In development</h2>
+<p>The Exams module is a UI prototype with a sample schedule, class and status filters, and an exam form.</p>
+</div>
+      <aside>
+        <nav class="article-toc" aria-label="On this page">
+  <p>On this page</p>
+  <ul>
+    <li class="toc-level-2">
+      <a href="#features">Features</a>
+    </li>
+    <li class="toc-level-2">
+      <a href="#architecture">Architecture</a>
+    </li>
+    <li class="toc-level-2">
+      <a href="#application-flow">Application flow</a>
+    </li>
+    <li class="toc-level-2">
+      <a href="#in-development">In development</a>
+    </li>
+  </ul>
+</nav>
+      </aside>
+    </div>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="content-width">
+    <div class="footer-nav">
+      <nav aria-label="Footer navigation">
+        <h2>About</h2>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/blog">Blog</a>
+      </nav>
+      <nav aria-label="Social links">
+        <h2>Socials</h2>
+        <a href="https://github.com/Sudais43" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/msudais143" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <nav aria-label="Contact and résumé">
+        <h2>More</h2>
+        <a href="/#contact">Contact</a>
+        <a href="/resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      </nav>
+    </div>
+    <div class="footer-end">
+      <span class="footer-wordmark" aria-hidden="true">Portfolio</span>
+      <p>© <span>2024–2026</span>
+        <span>Muhammad Sudais</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

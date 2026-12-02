@@ -1,5 +1,21 @@
 # Getting started
 
+## Deploy the static portfolio to Vercel
+
+Import the repository from GitHub. Keep the root directory at the repository root and use the **Other** framework preset. The root `vercel.json` specifies the build command, skips dependency installation, and publishes the `dist` directory.
+
+Enable access to Vercel's system environment variables so the build can use `VERCEL_PROJECT_PRODUCTION_URL` for canonical links, social previews, and the sitemap. You can also set `PORTFOLIO_BASE_URL` to a public HTTPS origin without a trailing slash. The static deployment serves the portfolio, projects, blog, résumé, and public contact links without a Java process or a database.
+
+After editing public page content or templates, regenerate the checked-in `static-pages` directory and commit it with your changes:
+
+```bash
+./mvnw verify
+python3 scripts/export-static.py
+node scripts/build-static.mjs
+```
+
+Java 21 and Python 3.9 or newer are used to regenerate the pages locally. Vercel uses Node.js to assemble the checked-in pages and the shared assets.
+
 ## Local preview
 
 Use Java 21 and run `./mvnw spring-boot:run` from the repository root. Open [http://localhost:8080](http://localhost:8080). Maven Wrapper downloads Maven and the project dependencies on the first run. Use `mvnw.cmd` on Windows.
