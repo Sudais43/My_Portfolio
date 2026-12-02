@@ -22,16 +22,13 @@ class SecurityConfiguration {
         http.authorizeHttpRequests(access -> access
                     .requestMatchers("/error").permitAll()
                     .requestMatchers(HttpMethod.POST, "/login").permitAll()
-                    .requestMatchers(HttpMethod.POST, "/contact", "/blog/*/comments", "/blog/*/comments/**").authenticated()
+                    .requestMatchers(HttpMethod.POST, "/contact").authenticated()
                     .requestMatchers(HttpMethod.GET, "/**").permitAll()
                     .requestMatchers(HttpMethod.HEAD, "/**").permitAll()
                     .anyRequest().denyAll())
                 .requestCache(cache -> cache.requestCache(new NullRequestCache()))
                 .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint((request, response, exception) -> {
-                    String path = request.getServletPath();
-                    int comments = path.indexOf("/comments");
-                    String destination = comments > 0 ? path.substring(0, comments) + "#comments" : "/#contact";
-                    response.sendRedirect("/login?returnTo=" + encode(LoginDestination.sanitize(destination)));
+                    response.sendRedirect("/login?returnTo=" + encode("/#contact"));
                 }))
                 .logout(logout -> logout.logoutSuccessUrl("/"));
 

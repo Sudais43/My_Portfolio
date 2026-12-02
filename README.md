@@ -23,7 +23,7 @@ Install Java 21, then run this from the repository root:
 ./mvnw spring-boot:run
 ```
 
-Open [http://localhost:8080](http://localhost:8080). The public portfolio and published comments are accessible to everyone. Google or GitHub sign-in is required to post, reply, react, or send a message. The direct email link on the site is public.
+Open [http://localhost:8080](http://localhost:8080). The portfolio runs without a database. Visitors can browse the site and use the direct email link. If you configure the optional contact form, visitors sign in with Google or GitHub to send a message through it.
 
 Run `./mvnw verify` to build the application and run its tests. The packaged application runs with `java -jar target/portfolio-1.0.0.jar`.
 

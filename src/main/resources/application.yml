@@ -7,14 +7,6 @@ spring:
     client:
       connect-timeout: 4s
       read-timeout: 8s
-  datasource:
-    url: ${PORTFOLIO_DB_URL:jdbc:h2:file:./.portfolio-data/portfolio;MODE=PostgreSQL}
-    username: ${PORTFOLIO_DB_USER:sa}
-    password: ${PORTFOLIO_DB_PASSWORD:}
-  flyway:
-    table: portfolio_schema_history
-    baseline-on-migrate: true
-    baseline-version: "0"
 server:
   error:
     include-message: never
@@ -45,10 +37,6 @@ spring:
   config:
     activate:
       on-profile: prod
-  datasource:
-    url: ${PORTFOLIO_DB_URL}
-    username: ${PORTFOLIO_DB_USER}
-    password: ${PORTFOLIO_DB_PASSWORD}
 server:
   forward-headers-strategy: framework
   servlet:

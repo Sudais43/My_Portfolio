@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpSession;
 public final class LoginDestination {
     private static final String SESSION_KEY = LoginDestination.class.getName();
     private static final Pattern PUBLIC_PATH = Pattern.compile(
-            "(?:/|/about|/(?:projects|blog)(?:/[a-z0-9_-]+)?)(?:#(?:contact|comments))?"
+            "(?:/|/about|/(?:projects|blog)(?:/[a-z0-9_-]+)?)(?:#contact)?"
     );
 
     private LoginDestination() {}

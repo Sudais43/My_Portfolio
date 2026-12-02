@@ -4,12 +4,10 @@ import com.sudais.portfolio.auth.LoginDestination;
 import com.sudais.portfolio.auth.LoginOptions;
 import com.sudais.portfolio.content.ContentEntry;
 import com.sudais.portfolio.content.ContentService;
-import com.sudais.portfolio.interaction.CommentService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,16 +20,14 @@ import java.util.Map;
 @Controller
 class SiteController {
     private final ContentService content;
-    private final CommentService comments;
     private final LoginOptions login;
     private final SiteProfile profile;
     private final SiteUrls urls;
     private final ObjectMapper json;
 
-    SiteController(ContentService content, CommentService comments, LoginOptions login,
+    SiteController(ContentService content, LoginOptions login,
                    SiteProfile profile, SiteUrls urls, ObjectMapper json) {
         this.content = content;
-        this.comments = comments;
         this.login = login;
         this.profile = profile;
         this.urls = urls;
@@ -92,16 +88,14 @@ class SiteController {
     }
 
     @GetMapping("/blog/{slug}")
-    String post(@PathVariable String slug, @RequestParam(required = false) String commentOrder,
-                Authentication authentication, Model model) {
+    String post(@PathVariable String slug, Model model) {
         describeEntry(model, content.post(slug).orElseThrow(SiteController::missing));
-        model.addAttribute("discussion", comments.view(slug, authentication, commentOrder));
         return "post";
     }
 
     @GetMapping("/login")
     String login(@RequestParam(required = false) String returnTo, HttpServletRequest request, Model model) {
-        describe(model, "Sign in", "Sign in to comment or send a message.");
+        describe(model, "Sign in", "Sign in to send a message.");
         model.addAttribute("returnTo", returnTo == null ? LoginDestination.read(request) : LoginDestination.sanitize(returnTo));
         model.addAttribute("loginError", request.getParameterMap().containsKey("error"));
         return "login";

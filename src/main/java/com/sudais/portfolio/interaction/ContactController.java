@@ -3,7 +3,6 @@ package com.sudais.portfolio.interaction;
 import java.util.List;
 
 import jakarta.validation.Valid;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.BindingResult;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
@@ -21,8 +20,7 @@ class ContactController {
 
     @PostMapping("/contact")
     String submit(@Valid @ModelAttribute("contactInput") ContactForm form, BindingResult errors,
-            Authentication authentication, RedirectAttributes redirect) {
-        CommentService.requireVisitor(authentication);
+            RedirectAttributes redirect) {
         if (errors.hasErrors()) {
             redirect.addFlashAttribute("contactErrors", errors.getAllErrors().stream()
                     .map(DefaultMessageSourceResolvable::getDefaultMessage).distinct().toList());

@@ -323,21 +323,6 @@ p, li { line-height: 1.5; }
 .form-notice { max-width: 72ch; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--subtle); }
 .form-notice[role="alert"] { color: var(--danger); }
 .form-notice[role="status"] { color: var(--success); }
-.comment-thread, .comment-replies { list-style: none; }
-.comment-thread { display: grid; gap: .8rem; margin: 1.3rem 0 0; padding: 0; }
-.comment-item { display: grid; gap: .6rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); }
-.comment-meta { display: flex; flex-wrap: wrap; gap: .3rem .75rem; align-items: baseline; }
-.comment-meta time { color: var(--muted); font-size: .85rem; }
-.comment-body { white-space: pre-wrap; overflow-wrap: anywhere; }
-.comment-toolbar { display: flex; flex-wrap: wrap; gap: .36rem; align-items: center; }
-.comment-toolbar .button, .comment-actions .button { min-height: 2.1rem; padding: .35rem .6rem; font-size: .85rem; }
-.comment-actions, .comment-actions form { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
-.comment-actions button[aria-pressed="true"] { border-color: var(--focus); color: var(--focus); }
-.comment-item summary { width: fit-content; cursor: pointer; }
-.comment-item .interaction-form { margin-block: .65rem; }
-.comment-replies { margin-top: .55rem; }
-.comment-replies { display: grid; gap: .6rem; padding-inline-start: clamp(.5rem, 3vw, 1.35rem); border-inline-start: 1px solid var(--line); }
-#comments { max-width: 75ch; margin-top: 3rem; }
 @media (max-width: 42rem) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .contact-info { grid-column: 1; }

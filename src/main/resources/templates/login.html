@@ -6,7 +6,7 @@
 <main id="main" class="center-page content-width">
   <section class="login-panel" aria-labelledby="login-heading">
     <h1 id="login-heading">Sign in</h1>
-    <p class="muted">Sign in to post a comment or send a message.</p>
+    <p class="muted">Sign in to send a message.</p>
     <p class="form-notice" role="alert" th:if="${param.error != null || loginError == true}">Sign-in failed. Please try again.</p>
     <div class="login-providers" th:if="${oauthProviders != null && !oauthProviders.isEmpty()}">
       <a class="button button-secondary" th:each="provider : ${oauthProviders}" th:href="@{/login/{provider}(provider=${provider.id},returnTo=${returnTo})}" th:text="|Continue with ${provider.name}|"></a>

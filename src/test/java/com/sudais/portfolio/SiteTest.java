@@ -10,6 +10,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.startsWith;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -20,7 +21,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:site-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
         "portfolio.auth.local-password=site-test-password",
         "portfolio.auth.google-id=stub-google-client",
         "portfolio.auth.google-secret=stub-google-secret",
@@ -53,7 +53,8 @@ class SiteTest {
                 .andExpect(content().string(containsString("src=\"/images/projects/fitness_tracker/cover.jpg\"")));
         mvc.perform(get("/blog")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("src=\"/images/blog/hello-world/cover.jpg\"")));
-        mvc.perform(get("/blog/hello-world")).andExpect(status().isOk());
+        mvc.perform(get("/blog/hello-world")).andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("id=\"comments\""))));
         mvc.perform(get("/projects/not-a-project")).andExpect(status().isNotFound());
         mvc.perform(get("/resume.pdf")).andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_PDF));

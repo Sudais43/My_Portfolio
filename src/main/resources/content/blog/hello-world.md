@@ -1,11 +1,11 @@
 ---
 title: From Flutter to Spring Boot
-description: What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how the site keeps reading public while protecting comments and messages.
+description: What carried over from Flutter when I rebuilt this portfolio with Spring Boot, and how I kept the public site simple.
 date: 2026-12-02
 author: Muhammad Sudais
 ---
 
-I rebuilt this portfolio as I moved from Flutter development toward Java backend engineering. The original site used Next.js. I moved the public pages, project write-ups, blog, comments, and contact form into one Spring Boot application. I kept the existing links so someone opening a saved project or blog post still lands in the right place.
+I rebuilt this portfolio as I moved from Flutter development toward Java backend engineering. The original site used Next.js. I moved the public pages, project write-ups, blog, and contact form into one Spring Boot application. I kept the existing links so someone opening a saved project or blog post still lands in the right place.
 
 ## What carried over from Flutter
 
@@ -31,8 +31,8 @@ An unknown slug returns a 404 before the template renders.
 
 ## Where sign-in belongs
 
-A recruiter can open the portfolio, browse projects, read a post, and download the résumé from the first visit. Spring Security requires sign-in to post a comment, react to one, or submit the contact form. The app supports Google and GitHub OAuth, and the direct email link is public.
+A recruiter can open the portfolio, browse projects, read a post, and download the résumé from the first visit. The direct email link is public. When the optional contact form is enabled, Spring Security requires Google or GitHub sign-in before a visitor can submit it.
 
-Comments are stored in a database. When configured, the contact form verifies a Cloudflare Turnstile challenge on the server and uses Resend to deliver the message.
+The site loads portfolio content from files and runs without a database. When configured, the contact form verifies a Cloudflare Turnstile challenge on the server and uses Resend to deliver the message.
 
 Rebuilding the portfolio gave me practice tracing what happens after someone clicks. I could follow the route through the permission check, the service, and the response, then see how each decision affected the experience in the browser.
